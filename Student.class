@@ -1,0 +1,43 @@
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class StudentServlet extends HttpServlet {
+
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        String name = request.getParameter("name");
+        String usn = request.getParameter("usn");
+        String gender = request.getParameter("gender");
+        int marks = Integer.parseInt(request.getParameter("marks"));
+
+        String grade;
+
+        if(marks >= 90)
+            grade = "A";
+        else if(marks >= 75)
+            grade = "B";
+        else if(marks >= 50)
+            grade = "C";
+        else
+            grade = "Fail";
+
+        out.println("<html><body>");
+
+        out.println("<h2>Student Details</h2>");
+
+        out.println("Name: " + name + "<br>");
+        out.println("USN: " + usn + "<br>");
+        out.println("Gender: " + gender + "<br>");
+        out.println("Marks: " + marks + "<br>");
+        out.println("Grade: " + grade + "<br><br>");
+
+        out.println("<a href='index.html'>Add Another Student</a>");
+
+        out.println("</body></html>");
+    }
+}
